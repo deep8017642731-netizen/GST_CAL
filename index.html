@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GST Calculator — Clean UI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="theme-color" content="#0ea5a4" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container brand-top">
+      <div class="brand brand-center">
+        <img src="images/logo_gst.png" alt="logo" class="brand-img" />
+        <div>
+          <h1 class="brand-title">GST Calculator</h1>
+          <p class="brand-sub">Fast · Simple · Accurate</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid">
+      <div class="card card-left">
+        <h2 class="card-title">Calculate GST</h2>
+
+        <div class="form-row">
+          <label for="productName">Product Name</label>
+          <input id="productName" type="text" class="input" placeholder="Enter product name">
+        </div>
+
+        <div class="form-row">
+          <label for="category">Category</label>
+          <select id="category" class="input">
+            <option value="18">General - 18%</option>
+            <option value="5">Food - 5%</option>
+            <option value="0">Books - 0%</option>
+            <option value="28">Luxury - 28%</option>
+            <option value="12">Pharma - 12%</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="amount">Amount</label>
+          <input id="amount" type="number" class="input" placeholder="Enter amount (e.g. 1000)">
+        </div>
+
+        <div class="form-row split-row">
+          <div>
+            <label for="type">Type</label>
+            <select id="type" class="input">
+              <option value="exclusive">Exclusive of GST</option>
+              <option value="inclusive">Inclusive of GST</option>
+            </select>
+          </div>
+          <div>
+            <label for="split">Show CGST/SGST</label>
+            <select id="split" class="input">
+              <option value="no">No</option>
+              <option value="yes">Yes (split)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="calcBtn" class="btn-primary">Calculate</button>
+          <button id="clearBtn" class="btn-ghost">Clear</button>
+        </div>
+
+        <div id="errors" class="errors" aria-live="polite"></div>
+      </div>
+
+      <aside class="card card-right">
+        <div class="result-header">
+          <h3>Results</h3>
+          <div class="result-actions">
+            <button id="copyBtn" class="icon-btn" title="Copy result">Copy</button>
+            <button id="downloadBtn" class="icon-btn" title="Download CSV">CSV</button>
+          </div>
+        </div>
+
+        <div id="result" class="result-box">
+          <p class="muted">No calculation yet — enter values and click Calculate.</p>
+        </div>
+
+        <div class="notes">
+          <p><strong>Tip:</strong> Use the <em>split</em> option to show CGST &amp; SGST equally.</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer"></footer>
+
+  <!-- =========================
+       CHAT WIDGET (required IDs)
+       ========================= -->
+  <!-- Place this BEFORE the chat.js script so the script can find the elements -->
+  <div id="chatWidget" class="chat-widget">
+    <div class="chat-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <!-- inline SVG fallback icon so missing images won't break widget -->
+        <svg width="36" height="36" viewBox="0 0 24 24" style="border-radius:8px;background:#0f2b4a">
+          <rect width="24" height="24" rx="4" fill="#0f2b4a"></rect>
+          <text x="12" y="16" fill="#fff" font-size="10" font-family="sans-serif" text-anchor="middle">GST</text>
+        </svg>
+        <div>
+          <div style="font-weight:700">AI Assistant</div>
+          <div style="font-size:12px;opacity:.85">Ask anything...</div>
+        </div>
+      </div>
+
+      <!-- toggle button (script expects id="chatToggle") -->
+      <button id="chatToggle" title="Open/Close" style="background:transparent;border:none;color:#fff;font-weight:700;cursor:pointer">✕</button>
+    </div>
+
+    <!-- content container (script expects id="chatContent") -->
+    <div id="chatContent" style="display:block">
+      <div id="chatHistory" class="chat-history" aria-live="polite"></div>
+
+      <div class="chat-controls" style="display:flex;gap:8px;padding:8px;">
+        <!-- script expects id="ai-input" -->
+        <input id="ai-input" placeholder="Ask anything..." aria-label="Ask anything" style="flex:1;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:#fff" />
+        <button id="chatSend" class="btn-primary" style="padding:8px 12px;min-width:70px">Send</button>
+      </div>
+    </div>
+  </div>
+
+<!-- scripts -->
+<script src="js/script.js"></script>     <!-- main GST calculator logic -->
+<script src="js/chat.js" defer></script> <!-- robust chat client (only one) -->
+</body>
+</html>

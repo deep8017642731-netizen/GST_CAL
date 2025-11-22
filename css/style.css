@@ -1,0 +1,503 @@
+/* UPDATED FULL CSS FOR GST CALCULATOR (MODERN UI) */
+/* Includes fixes: equal card widths, centered layout, consistent row spacing,
+   header/logo alignment, and responsive tweaks. */
+
+:root{
+  --bg-main: linear-gradient(135deg, #4b006e, #2a0050);
+  --card-bg: rgba(255,255,255,0.08);
+  --card-border: rgba(255,255,255,0.15);
+  --text: #ffffff;
+  --input-bg: rgba(255,255,255,0.12);
+  --input-border: rgba(255,255,255,0.25);
+  --button-bg: linear-gradient(135deg, #00c6ff, #0072ff);
+  --button-hover: linear-gradient(135deg, #33d8ff, #3390ff);
+  --button-clear-bg: rgba(255,255,255,0.15);
+  --button-clear-hover: rgba(255,255,255,0.25);
+  --accent: #00d4ff; /* used for small controls + chat send button */
+}
+
+/* BASE */
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:0;
+  font-family:"Inter",sans-serif;
+  background:var(--bg-main);
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+}
+
+/* Main container - using a two-column grid that centers content */
+.container{
+  width:95%;
+  max-width:980px;
+  margin-top:32px;
+  display:grid;
+  /* Use two equal columns to make cards aligned and equal width */
+  grid-template-columns: 1fr 1fr;
+  gap:28px;
+  justify-items:center; /* center each column cell */
+  align-items:start;
+}
+
+/* Card: enforce min/max width so both cards align consistently */
+.card{
+  padding:28px;
+  background:var(--card-bg);
+  border:1px solid var(--card-border);
+  border-radius:22px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  min-width:340px;
+  max-width:420px;
+  width:100%;
+  margin:0 auto;
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+.card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 22px 50px rgba(0,0,0,0.38);
+}
+
+.card-title{
+  text-align:left;
+  font-size:26px;
+  margin-bottom:18px;
+  font-weight:700;
+}
+
+/* HEADER BRAND (left-aligned, consistent with design) */
+.brand-top{
+  /* span full width on the grid */
+  grid-column: 1 / -1;
+  display:flex;
+  justify-content:flex-start; /* LEFT align brand */
+  margin-top:-6px;
+  margin-bottom:8px;
+  padding-left:8px; /* small left padding to align with cards */
+  align-items:center;
+  gap:14px;
+}
+
+.brand-center{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.brand-img{
+  width:62px;
+  height:62px;
+  border-radius:12px;
+  object-fit:cover;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+}
+
+.brand-title{
+  font-size:28px;
+  font-weight:700;
+  line-height:1;
+  margin:0;
+}
+
+.brand-sub{
+  font-size:13px;
+  opacity:0.85;
+  margin-top:4px;
+  color: rgba(255,255,255,0.9);
+}
+
+/* FORM INPUTS & LAYOUT */
+label{
+  font-size:13px;
+  text-transform:uppercase;
+  opacity:0.85;
+  letter-spacing:0.6px;
+}
+
+.form-row{
+  margin-bottom:15px !important; /* uniform spacing for all rows */
+}
+
+.input, select.input{
+  width:100%;
+  padding:12px 15px;
+  margin-top:6px;
+  border-radius:12px;
+  font-size:15px;
+  color:var(--text);
+  background:var(--input-bg);
+  border:1px solid var(--input-border);
+  outline:none;
+  transition: all 0.20s ease;
+}
+
+.input:focus, select.input:focus{
+  border-color:#7a3eff;
+  background: rgba(255,255,255,0.18);
+  box-shadow: 0 0 8px rgba(122,62,255,0.45);
+  transform: translateY(-2px);
+}
+
+/* Split row */
+.split-row{
+  display:flex;
+  gap:14px;
+}
+.split-row > div{ flex:1 }
+
+/* CUSTOM SELECT (dropdown arrow and styles) */
+select.input{
+  appearance:none;
+  background-image: url("data:image/svg+xml;utf8,<svg fill='white' height='18' width='18' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'><polygon points='0,0 20,0 10,12'/></svg>");
+  background-repeat:no-repeat;
+  background-position: right 12px center;
+  background-size:14px;
+}
+
+select.input option{ background-color:#3a0056; color:#fff; }
+select.input option:hover{ background-color:#590080; }
+select.input option:checked{ background-color:#7a00b5; }
+
+/* Browser-specific fallback for Firefox option background */
+@-moz-document url-prefix() {
+  select.input option { background-color:#3a0056 !important; color:#ffffff !important; }
+}
+
+/* BUTTONS */
+.btn-primary, .btn-ghost{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:14px;
+  font-size:17px;
+  cursor:pointer;
+  transition: transform .14s ease, box-shadow .14s ease;
+  margin-top:8px;
+}
+
+.btn-primary{
+  background:var(--button-bg);
+  color:#002;
+  font-weight:700;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.2);
+}
+.btn-primary:hover{ background:var(--button-hover); transform: translateY(-3px); }
+
+.btn-ghost{
+  background:var(--button-clear-bg);
+  color:#eee;
+  font-weight:600;
+}
+.btn-ghost:hover{ background:var(--button-clear-hover); transform: translateY(-3px); }
+
+/* RESULTS PANEL */
+.result-box{
+  margin-top:12px;
+  padding:18px;
+  border-radius:14px;
+  background: rgba(255,255,255,0.08);
+  border:1px solid var(--card-border);
+  font-size:16px;
+  line-height:1.6;
+  min-height:96px;
+}
+
+.muted{ opacity:0.75; }
+
+.result-header{ display:flex; justify-content:space-between; align-items:center; gap:8px; }
+
+.icon-btn{
+  background:transparent;
+  border:1px solid var(--input-border);
+  padding:8px 12px;
+  border-radius:10px;
+  color:white;
+  cursor:pointer;
+  transition: background .14s;
+}
+.icon-btn:hover{ background: rgba(255,255,255,0.12); }
+
+/* ERRORS & TIPS */
+.errors{ color:#ffd6d6; margin-top:6px; font-size:13px }
+
+/* FOOTER */
+.site-footer{ grid-column: 1 / -1; text-align:center; color: rgba(255,255,255,0.75); padding: 16px 0; margin-top:6px; font-size:13px; }
+
+/* Small reveal animation for results */
+.reveal{ animation: revealUp .32s cubic-bezier(.2,.9,.3,1); }
+@keyframes revealUp { from { transform: translateY(12px); opacity:0 } to { transform: translateY(0); opacity:1 } }
+
+/* RESPONSIVE ADJUSTMENTS */
+@media (max-width: 980px){
+  .container{ max-width:880px; gap:20px; }
+  .brand-top{ padding-left:6px; }
+}
+@media (max-width: 780px){
+  .container{
+    grid-template-columns: 1fr;
+    gap:18px;
+    padding-bottom:22px;
+  }
+  .brand-top{ grid-column: span 1; justify-content:flex-start; }
+  .card{ max-width:100%; min-width:auto; width:100%; }
+  .brand-img{ width:54px; height:54px; }
+  .brand-title{ font-size:22px; }
+}
+
+/* Chat widget (basic, floating) */
+.chat-widget{
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 320px;
+  max-width: calc(100% - 48px);
+  background: linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.35));
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  z-index: 9999;
+  color: #fff;
+  transition: transform .18s ease, opacity .18s ease;
+}
+
+/* header row inside widget */
+.chat-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:6px 8px;
+  font-weight:700;
+}
+
+/* minimized state (small bubble) */
+.chat-widget.minimized{
+  width: 60px;
+  height: 60px;
+  padding: 6px;
+  border-radius: 50%;
+  right: 18px;
+  bottom: 18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* history and messages */
+.chat-history{ max-height:240px; overflow:auto; padding:8px; font-size:14px; }
+
+/* message styles */
+.chat-msg.user{ text-align:right; margin-bottom:10px; display:flex; justify-content:flex-end; }
+.chat-msg.bot{ text-align:left; margin-bottom:10px; display:flex; justify-content:flex-start; }
+
+.chat-bubble{
+  display:inline-block;
+  padding:8px 12px;
+  border-radius:12px;
+  max-width:82%;
+  line-height:1.4;
+  font-size:14px;
+}
+.chat-bubble.user{ background: linear-gradient(90deg,#00a8ff,#007bff); color:#fff; border-bottom-right-radius:4px; }
+.chat-bubble.bot{ background: rgba(255,255,255,0.08); color:#fff; border-bottom-left-radius:4px; }
+
+/* controls at bottom */
+.chat-controls{ display:flex; gap:8px; padding-top:6px; align-items:center; }
+.chat-controls input{ flex:1; padding:8px; border-radius:8px; border:1px solid rgba(255,255,255,0.12); background:rgba(255,255,255,0.04); color:#fff; outline:none; }
+.chat-controls input:focus{ box-shadow:0 6px 20px rgba(0,0,0,0.5); border-color:rgba(255,255,255,0.18); }
+.chat-controls button{ padding:8px 10px; border-radius:8px; background:var(--accent); border:none; color:#002; font-weight:700; cursor:pointer; }
+
+/* small typing animation */
+.typing{
+  display:inline-block;
+  height:10px;
+  line-height:10px;
+  vertical-align:middle;
+}
+.typing .dot{ display:inline-block; margin:0 2px; width:6px; height:6px; background:#fff; border-radius:50%; opacity:0.25; transform: translateY(0); animation: blink 1s linear infinite; }
+.typing .dot:nth-child(2){ animation-delay:.12s }
+.typing .dot:nth-child(3){ animation-delay:.24s }
+@keyframes blink{ 0%{opacity:0.25; transform:translateY(0)} 50%{opacity:1; transform:translateY(-4px)} 100%{opacity:0.25; transform:translateY(0)} }
+
+/* small helper for inline result box used in main UI */
+#ai-box {
+  max-height: 250px;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+.bubble {
+  padding: 10px 14px;
+  border-radius: 14px;
+  margin: 6px 0;
+  font-size: 14px;
+  line-height: 1.4;
+  max-width: 85%;
+}
+
+.bubble.user {
+  background: #0078ff;
+  color: white;
+  margin-left: auto;
+}
+
+.bubble.bot {
+  background: rgba(255,255,255,0.2);
+  color: white;
+  margin-right: auto;
+}
+
+// ...existing code...
+
+/* =============
+   Responsive UI
+   ============= */
+
+/* Base container & utilities */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.input,
+select,
+button,
+.icon-btn {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Grid: main + aside */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 28px;
+  align-items: start;
+}
+
+/* Ensure cards stretch nicely */
+.card {
+  width: 100%;
+}
+
+/* Result area: allow scrolling on small viewports */
+.result-box {
+  min-height: 180px;
+  max-height: 60vh;
+  overflow: auto;
+}
+
+/* Chat widget sizing and positioning */
+.chat-widget {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 380px;
+  max-width: calc(100vw - 40px);
+  border-radius: 12px;
+  z-index: 1200;
+}
+
+/* Chat history scroll area */
+.chat-history {
+  max-height: 42vh;
+  overflow: auto;
+  padding: 12px;
+}
+
+/* Actions/buttons layout */
+.actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+.actions .btn-primary,
+.actions .btn-ghost {
+  min-width: 120px;
+}
+
+/* Small / medium adjustments */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr 340px;
+    gap: 18px;
+  }
+  .chat-widget { width: 340px; right: 14px; bottom: 14px; }
+  .brand-title { font-size: 1.1rem; }
+  .brand-sub { font-size: .85rem; }
+}
+
+/* Tablet & mobile: single column flow */
+@media (max-width: 700px) {
+  .container { padding: 16px; }
+  .grid { grid-template-columns: 1fr; }
+
+  /* natural flow: form first, results after */
+  .card-left { order: 0; }
+  .card-right { order: 1; }
+
+  .form-row { margin-bottom: 12px; }
+  .input, select, .actions { width: 100%; }
+
+  .split-row { display: flex; gap: 12px; flex-direction: column; }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .actions .btn-primary,
+  .actions .btn-ghost { width: 100%; min-width: 0; }
+
+  /* Chat becomes nearly full width on phones */
+  .chat-widget {
+    left: 8px;
+    right: 8px;
+    bottom: 12px;
+    width: auto;
+    max-width: calc(100vw - 16px);
+    border-radius: 10px;
+  }
+
+  .chat-controls { gap: 6px; padding: 8px; }
+  #ai-input { min-width: 0; }
+
+  .result-box { max-height: 45vh; }
+}
+
+/* Very small phones */
+@media (max-width: 420px) {
+  .container { padding: 10px; }
+  .brand-img { width: 36px; height: auto; }
+  .brand-title { font-size: 1rem; }
+  .brand-sub { font-size: .8rem; }
+
+  .chat-widget { bottom: 8px; left: 6px; right: 6px; }
+  .chat-history { max-height: 34vh; }
+  .result-box { min-height: 150px; }
+}
+
+/* Large screens: increase aside width for better balance */
+@media (min-width: 1400px) {
+  .grid { grid-template-columns: 1fr 480px; gap: 32px; }
+  .container { max-width: 1280px; }
+}
+
+/* Accessibility: visible focus */
+button:focus, .input:focus, select:focus {
+  outline: 3px solid rgba(14,165,164,0.14);
+  outline-offset: 2px;
+}
+
+
+
+
+
